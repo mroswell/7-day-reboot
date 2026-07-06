@@ -10,14 +10,27 @@ const START_DATE = '2026-07-08'; // Day 1 = Wednesday, July 8, 2026
                                  // Day 0 = Prep day (Tue, July 7)
 
 // Two live Zoom sessions every day, plus a one-time orientation replay.
+// Zoom access details are loaded from a LOCAL-ONLY, git-ignored file
+// (zoom-config.js) so the join link + passcode are never published to the
+// public repo. If that file is absent (as on the public site), these are null
+// and the Join button / console log simply don't appear.
+const ZOOM_CFG = (typeof window !== 'undefined' && window.ZOOM_CONFIG) || {};
+
 const PROGRAM_MEETINGS = {
+  // The SAME Zoom link is used for every live session (orientation + Days 1–7).
+  joinUrl: ZOOM_CFG.joinUrl || null,
   am: '6:00 a.m. Pacific · 7:00 MT · 8:00 CT · 9:00 a.m. Eastern',
   pm: '4:00 p.m. Pacific · 5:00 MT · 6:00 CT · 7:00 p.m. Eastern',
   orientation: {
-    title: 'Watch the Orientation Replay',
-    desc: 'Watch the entire Orientation Session before Day 1. It covers the daily schedule, compliant foods, prep, and medical recommendations. You get one-year access to all replays.'
+    title: 'Orientation Session — Sat, Jul 5, 7:00 p.m. ET',
+    desc: 'Join live (or watch the replay) before Day 1. It covers the daily schedule, compliant foods, prep, and medical recommendations. You get one-year access to all replays. Live sessions then run twice daily on Days 1–7.'
   }
 };
+
+// Meeting ID / passcode: never rendered in the UI; app.js logs them to the
+// browser console when present (open DevTools → Console).
+const ZOOM_MEETING_ID = ZOOM_CFG.meetingId || null;
+const ZOOM_PASSCODE = ZOOM_CFG.passcode || null;
 
 // 7-day meal plan. Each slot is a list of options ("choose one").
 // Option = { name, recipe?, videoUrl?, ref?, note? }

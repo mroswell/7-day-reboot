@@ -5,6 +5,9 @@ documents/
 # Working files: video transcripts & fetch scripts
 transcripts/
 
+# Local-only Zoom access (join link, meeting ID, passcode) — never publish
+zoom-config.js
+
 # Exported user data
 reboot-tracker-data.json
 

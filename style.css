@@ -297,6 +297,18 @@ main {
 .alert-icon { font-size: 1.4rem; flex-shrink: 0; }
 .alert-card p { font-size: 0.9rem; }
 .alert-card strong { color: var(--blue); }
+.zoom-join-btn {
+  display: inline-block;
+  margin-top: 8px;
+  background: var(--blue);
+  color: #fff;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.zoom-join-btn:hover { opacity: 0.9; }
 
 /* === CHECKLIST === */
 .checklist-item {

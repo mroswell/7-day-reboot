@@ -199,16 +199,40 @@ function renderDayView() {
   };
 }
 
+function zoomJoinHtml() {
+  const url = PROGRAM_MEETINGS.joinUrl;
+  if (!url) return '';
+  return `<p><a href="${url}" target="_blank" rel="noopener" class="zoom-join-btn">Join Zoom →</a></p>`;
+}
+
 function renderZoomAlert() {
   const alert = document.getElementById('zoom-alert');
-  alert.classList.remove('hidden');
-  let html = '';
-  if (currentDay === PREP_DAY && PROGRAM_MEETINGS.orientation) {
-    html += `<strong>${PROGRAM_MEETINGS.orientation.title}</strong><p>${PROGRAM_MEETINGS.orientation.desc}</p>`;
+  const m = PROGRAM_MEETINGS;
+  // Prep day: orientation info (the live orientation is Sat Jul 5; no session on prep day itself).
+  if (currentDay === PREP_DAY && m.orientation) {
+    alert.classList.remove('hidden');
+    document.getElementById('zoom-alert-text').innerHTML =
+      `<strong>${m.orientation.title}</strong><p>${m.orientation.desc}</p>` + zoomJoinHtml();
+    return;
   }
-  html += `<strong>Live Zoom — two sessions today</strong>` +
-          `<p>☀️ ${PROGRAM_MEETINGS.am}<br>🌙 ${PROGRAM_MEETINGS.pm}</p>`;
-  document.getElementById('zoom-alert-text').innerHTML = html;
+  // Days 1–7: two live sessions daily.
+  if (currentDay >= 1 && currentDay <= LAST_DAY) {
+    alert.classList.remove('hidden');
+    document.getElementById('zoom-alert-text').innerHTML =
+      `<strong>Live Zoom — two sessions today</strong>` +
+      `<p>☀️ ${m.am}<br>🌙 ${m.pm}</p>` + zoomJoinHtml();
+    return;
+  }
+  alert.classList.add('hidden');
+}
+
+// Meeting ID / passcode are kept out of the UI — logged here for anyone who
+// needs to join manually from the Zoom app (open DevTools → Console to copy).
+function logZoomAccess() {
+  if (!ZOOM_MEETING_ID) return; // absent on the public build (no zoom-config.js)
+  console.log('%c📹 Zoom access (manual join)', 'font-weight:bold;color:#1565c0');
+  console.log('Meeting ID: ' + ZOOM_MEETING_ID);
+  console.log('Passcode:   ' + ZOOM_PASSCODE);
 }
 
 function renderPrepTasks() {
@@ -1003,6 +1027,7 @@ function initTopNav() {
 
 // --- INIT ---
 function init() {
+  logZoomAccess();
   initDayNav();
   renderDayView();
   initShoppingView();
