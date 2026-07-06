@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7-Day Reboot Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <h1>7-Day Reboot</h1>
+      <span class="subtitle">The Power of Us · WFPB Detox</span>
+      <button id="settings-btn" class="settings-btn" title="Settings" aria-label="Open settings">
+        <i class="fa-solid fa-gear"></i>
+      </button>
+    </div>
+    <nav class="top-nav">
+      <button class="tnav-btn active" data-view="day-view">
+        <i class="fa-solid fa-calendar-day tnav-icon"></i>
+        <span>Today</span>
+      </button>
+      <button class="tnav-btn" data-view="shopping-view">
+        <i class="fa-solid fa-basket-shopping tnav-icon"></i>
+        <span>Shop</span>
+      </button>
+      <button class="tnav-btn" data-view="recipes-view">
+        <i class="fa-solid fa-utensils tnav-icon"></i>
+        <span>Recipes</span>
+      </button>
+      <button class="tnav-btn" data-view="guide-view">
+        <i class="fa-solid fa-leaf tnav-icon"></i>
+        <span>Guide</span>
+      </button>
+      <button class="tnav-btn" data-view="progress-view">
+        <i class="fa-solid fa-chart-simple tnav-icon"></i>
+        <span>Progress</span>
+      </button>
+    </nav>
+    <nav id="day-nav"></nav>
+  </header>
+
+  <main id="app">
+    <!-- DAY VIEW -->
+    <section id="day-view" class="view">
+      <div class="day-header">
+        <button id="prev-day" class="nav-btn">&larr;</button>
+        <div class="day-title-block">
+          <h2 id="day-title"></h2>
+          <p id="day-date" class="day-date"></p>
+          <div id="day-progress-bar" class="progress-bar"><div class="progress-fill"></div></div>
+        </div>
+        <button id="next-day" class="nav-btn">&rarr;</button>
+      </div>
+
+      <!-- Zoom Meeting Alert -->
+      <div id="zoom-alert" class="alert-card hidden">
+        <span class="alert-icon">📹</span>
+        <div id="zoom-alert-text"></div>
+      </div>
+
+      <!-- Prep Tasks -->
+      <div id="prep-section" class="card hidden">
+        <h3>Prep Tasks</h3>
+        <div id="prep-tasks" class="checklist"></div>
+      </div>
+
+      <!-- Morning Weigh-In -->
+      <div class="card weight-card">
+        <h3>Morning Weigh-In</h3>
+        <div class="weight-row">
+          <input type="number" id="weight-input" step="0.1" min="0" placeholder="Weight" inputmode="decimal">
+          <span class="weight-unit" id="weight-unit-label">lbs</span>
+          <button id="weight-clear" class="weight-clear-btn" title="Clear weight" aria-label="Clear weight">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div id="weight-delta" class="weight-delta"></div>
+      </div>
+
+      <!-- Meals -->
+      <div class="card">
+        <h3>Today's Meals</h3>
+        <div id="meals-section"></div>
+      </div>
+
+      <!-- Daily Essentials -->
+      <div class="card">
+        <div class="card-header-row">
+          <h3>Daily Essentials</h3>
+          <button id="mark-all-essentials" class="mark-all-btn">Mark all done</button>
+        </div>
+        <div id="daily-essentials" class="checklist"></div>
+      </div>
+
+      <!-- Food Journal -->
+      <div class="card">
+        <h3>What I Actually Ate</h3>
+        <div id="journal-section">
+          <div class="journal-slot">
+            <label>Breakfast</label>
+            <textarea id="journal-breakfast" placeholder="What did you have?"></textarea>
+          </div>
+          <div class="journal-slot">
+            <label>Lunch</label>
+            <textarea id="journal-lunch" placeholder="What did you have?"></textarea>
+          </div>
+          <div class="journal-slot">
+            <label>Dinner</label>
+            <textarea id="journal-dinner" placeholder="What did you have?"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Notes -->
+      <div class="card">
+        <h3>Notes &amp; Reflections</h3>
+        <textarea id="daily-notes" placeholder="How are you feeling? Energy level? Any cravings? What went well?"></textarea>
+      </div>
+    </section>
+
+    <!-- SHOPPING VIEW -->
+    <section id="shopping-view" class="view hidden">
+      <h2>Shopping &amp; Prep</h2>
+      <div class="tab-bar">
+        <button class="tab active" data-shop="groceries">Groceries</button>
+        <button class="tab" data-shop="pantry">Prep-Ahead</button>
+      </div>
+      <div id="shopping-list-content"></div>
+    </section>
+
+    <!-- RECIPES VIEW -->
+    <section id="recipes-view" class="view hidden">
+      <h2>Recipe Reference</h2>
+      <div class="recipe-search-wrapper">
+        <input type="text" id="recipe-search" placeholder="Search recipes by name or ingredient..." autocomplete="off">
+        <button id="recipe-search-clear" class="recipe-search-clear hidden" aria-label="Clear search">&times;</button>
+      </div>
+      <div class="tab-bar">
+        <button class="tab active" data-cat="breakfast">Breakfast</button>
+        <button class="tab" data-cat="soup">Soups</button>
+        <button class="tab" data-cat="salad">Salads</button>
+        <button class="tab" data-cat="main">Mains</button>
+        <button class="tab" data-cat="snack">Snacks</button>
+        <button class="tab" data-cat="basics">Basics</button>
+      </div>
+      <div id="recipe-list"></div>
+      <div id="recipe-detail" class="hidden"></div>
+    </section>
+
+    <!-- FOOD GUIDE VIEW -->
+    <section id="guide-view" class="view hidden">
+      <h2>Guide &amp; Quick Reference</h2>
+      <div id="food-guide-content"></div>
+    </section>
+
+    <!-- PROGRESS VIEW -->
+    <section id="progress-view" class="view hidden">
+      <h2>My Progress</h2>
+      <div id="progress-content"></div>
+      <div class="card">
+        <h3>Export / Reset</h3>
+        <button id="export-btn" class="btn">Export My Data (JSON)</button>
+        <button id="reset-btn" class="btn btn-danger">Reset All Data</button>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- SETTINGS MODAL -->
+  <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="settings-title">Settings</h2>
+        <button id="settings-close" class="modal-close" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <section class="settings-section">
+          <h3>Custom Daily Habits</h3>
+          <p class="settings-hint">Add supplements, exercise, meditation, or any daily habit you want to track alongside the program essentials.</p>
+          <div id="custom-habits-list" class="custom-habits-list"></div>
+          <form id="add-habit-form" class="add-habit-form">
+            <input type="text" id="new-habit-input" placeholder="e.g. B12 supplement, 10-min walk" maxlength="80" required>
+            <button type="submit" class="btn">Add</button>
+          </form>
+        </section>
+
+        <section class="settings-section">
+          <h3>Weight Units</h3>
+          <div class="unit-toggle">
+            <label><input type="radio" name="weight-unit" value="lbs"> Pounds (lbs)</label>
+            <label><input type="radio" name="weight-unit" value="kg"> Kilograms (kg)</label>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

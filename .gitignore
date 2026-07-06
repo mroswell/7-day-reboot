@@ -1,0 +1,19 @@
+# Source materials (copyrighted program PDFs) — not published
+documents/
+*.pdf
+
+# Working files: video transcripts & fetch scripts
+transcripts/
+
+# Exported user data
+reboot-tracker-data.json
+
+# OS / editor noise
+.DS_Store
+.vscode/
+.idea/
+Thumbs.db
+server.log
+
+# Node (if ever added)
+node_modules/
